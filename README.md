@@ -14,10 +14,10 @@ I hid the anchor text of 208 links that were placed by hand and asked the model 
 
 ```
 pip install -r requirements.txt
-python find_links.py https://example.com/sitemap.xml --only /blog/ --limit 10
+python find_links.py https://example.com/sitemap.xml --only /blog/ --skip /ru/ --limit 10
 ```
 
-Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. An NVIDIA card is used automatically: 3 001 paragraphs of my blog were compared in 28 seconds on a laptop RTX 5060 (57 pages, 1 116 places). Without it the processor does the work, which is much slower, so `--threads` is 4 by default.
+`--only` and `--skip` look for text anywhere in the address, so `/blog/` also matches `/ru/blog/`. Run each language separately, otherwise the script may suggest links between language versions. Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. An NVIDIA card is used automatically: 3 001 paragraphs of my blog were compared in 28 seconds on a laptop RTX 5060 (57 pages, 1 116 places). Without it the processor does the work, which is much slower, so `--threads` is 4 by default.
 
 | Option | Meaning |
 |---|---|
@@ -33,7 +33,7 @@ Rows are sorted, the strongest are on top. On my blog 32 of the first 40 were wo
 
 ## Українською
 
-Скрипт шукає місця для внутрішніх посилань за змістом абзацу. Докладно, з прикладами та безкоштовним інструментом у браузері: [Внутрішня перелінковка сайту: як зробити без ручної роботи](https://seo-in.top/blog/vnutrennyaya-perelinkovka/).
+Скрипт шукає місця для внутрішніх посилань за змістом абзацу. Докладно, з прикладами та безкоштовним інструментом у браузері: [Внутрішня перелінковка сайту: як знайти місця для посилань](https://seo-in.top/blog/vnutrennyaya-perelinkovka/).
 
 ## Author
 
