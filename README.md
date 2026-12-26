@@ -17,19 +17,19 @@ pip install -r requirements.txt
 python find_links.py https://example.com/sitemap.xml --only /blog/ --limit 10
 ```
 
-Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. It loads the processor for a long time on big sites, so `--threads` is 4 by default.
+Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. An NVIDIA card is used automatically: 3 001 paragraphs of my blog were compared in 28 seconds on a laptop RTX 5060 (57 pages, 1 116 places). Without it the processor does the work, which is much slower, so `--threads` is 4 by default.
 
 | Option | Meaning |
 |---|---|
 | `--only /blog/` | take only addresses with this text |
 | `--skip /ru/` | leave addresses out, for example another language |
 | `--limit 10` | first N pages |
-| `--threads 4` | processor threads |
+| `--threads 4` | processor threads, when there is no NVIDIA card |
 | `--model` | any sentence-transformers model, default `BAAI/bge-m3` (100+ languages) |
 
 ## Read the result
 
-Rows are sorted, the strongest are on top. Read from the top and stop when suggestions become strange. Do not place links without reading: some of them share a topic but do not help the reader. One page gets one link from one article, pages that are already linked are skipped.
+Rows are sorted, the strongest are on top. On my blog 32 of the first 40 were worth placing, and a score of 0.2 was a good place to stop. Read from the top and stop when suggestions become strange. Do not place links without reading: some of them share a topic but do not help the reader. One page gets one link from one article, pages that are already linked are skipped.
 
 ## Українською
 
