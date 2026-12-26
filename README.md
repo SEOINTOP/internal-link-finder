@@ -17,7 +17,7 @@ pip install -r requirements.txt
 python find_links.py https://example.com/sitemap.xml --only /blog/ --skip /ru/ --limit 10
 ```
 
-`--only` and `--skip` look for text anywhere in the address, so `/blog/` also matches `/ru/blog/`. Run each language separately, otherwise the script may suggest links between language versions. Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. An NVIDIA card is used automatically: 3 001 paragraphs of my blog were compared in 28 seconds on a laptop RTX 5060 (57 pages, 1 116 places). Without it the processor does the work, which is much slower, so `--threads` is 4 by default.
+`--only` and `--skip` look for text anywhere in the address, so `/blog/` also matches `/ru/blog/`. Run each language separately, otherwise the script may suggest links between language versions. Remove `--limit` when the test looks good. The first run downloads the model (more than 2 GB). The comparison runs on your own computer, your texts are not sent to any AI service. With an NVIDIA card it is fast: 3 001 paragraphs of my blog took 28 seconds on a laptop RTX 5060 (57 pages, 1 116 places). On Windows plain `pip` installs PyTorch without GPU support, so pick your version on [pytorch.org](https://pytorch.org/get-started/locally/) and run that command first. Without a card the processor does the work, which is much slower, so `--threads` is 4 by default.
 
 | Option | Meaning |
 |---|---|

@@ -42,10 +42,14 @@ def read_page(url):
     meta = s.find("meta", attrs={"name": "description"})
     about = (s.title.get_text() if s.title else "") + ". " + (meta.get("content", "") if meta else "")
     links = {path(a["href"]) for a in body.find_all("a", href=True)}
+    blocks = body.find_all(["p", "li"])
+    if sum(len(p.get_text().split()) >= 15 for p in blocks) < 3:
+        # page builders often keep text in plain div blocks: take the innermost ones
+        blocks += [d for d in body.find_all(["div", "td"]) if not d.find(["div", "td", "p", "li", "table"])]
     paras = []
-    for p in body.find_all(["p", "li"]):
+    for p in blocks:
         text = " ".join(p.get_text(" ").split())
-        if 15 <= len(text.split()) <= 160 and not p.find("a"):
+        if 15 <= len(text.split()) <= 160 and not p.find("a") and text not in paras:
             paras.append(text)
     return about, paras, links
 
